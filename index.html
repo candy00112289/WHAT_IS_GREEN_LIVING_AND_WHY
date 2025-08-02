@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Tập Tiếng Anh | Chủ đề: Sống Xanh</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4; /* Light green background */
+        }
+        .ipa {
+            color: #2f855a; /* Darker green for IPA */
+            font-style: italic;
+        }
+        .question-card {
+            transition: all 0.3s ease-in-out;
+        }
+        .answer-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+        }
+        .answer-content.active {
+            max-height: 500px; /* Adjust as needed */
+        }
+        .icon-arrow {
+            transition: transform 0.3s ease-in-out;
+        }
+        .active .icon-arrow {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-green-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+
+        <!-- Header Section -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-green-800 mb-2">Chủ đề: Sống Xanh (Green Living)</h1>
+            <p class="text-md text-gray-600">Nhấp vào mỗi câu hỏi để xem câu trả lời, bản dịch, phiên âm và hình ảnh minh họa.</p>
+        </header>
+
+        <!-- Image Section -->
+        <div class="mb-8 rounded-lg overflow-hidden shadow-lg">
+            <!-- Hình ảnh sự kiện bạn đã cung cấp -->
+            <img src="https://storage.googleapis.com/gemini-prod/images/b76da5.jpg" 
+                 alt="Sự kiện Sống Xanh của 8 English Club"
+                 class="w-full h-auto object-cover"
+                 onerror="this.onerror=null;this.src='https://placehold.co/1200x800/2c8558/ffffff?text=Green+Living+Event';">
+        </div>
+
+        <!-- Q&A Section -->
+        <div id="qa-container" class="space-y-4">
+            <!-- Questions will be dynamically inserted here by JavaScript -->
+        </div>
+
+    </div>
+
+    <script>
+        const qaData = [
+            {
+                question: "What is green living?",
+                vi_question: "Sống xanh là gì?",
+                answer: "Green living means helping the Earth by making good choices every day.",
+                vi_answer: "Sống xanh nghĩa là giúp Trái Đất bằng cách đưa ra những lựa chọn tốt mỗi ngày.",
+                q_ipa: "/wɒt ɪz griːn ˈlɪvɪŋ/",
+                a_ipa: "/griːn ˈlɪvɪŋ miːnz ˈhɛlpɪŋ ði ɜːθ baɪ ˈmeɪkɪŋ gʊd ˈʧɔɪsɪz ˈɛvri deɪ/",
+                image_url: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=400&auto=format&fit=crop"
+            },
+            {
+                question: "Why is green living important?",
+                vi_question: "Tại sao sống xanh lại quan trọng?",
+                answer: "Because it helps protect the environment and animals.",
+                vi_answer: "Vì nó giúp bảo vệ môi trường và các loài động vật.",
+                q_ipa: "/waɪ ɪz griːn ˈlɪvɪŋ ɪmˈpɔːtənt/",
+                a_ipa: "/bɪˈkəz ɪt hɛlps prəˈtɛkt ði ɪnˈvaɪərənmənt ænd ˈænɪməlz/",
+                image_url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=400&auto=format&fit=crop"
+            },
+            {
+                question: "What can you do to live green?",
+                vi_question: "Bạn có thể làm gì để sống xanh?",
+                answer: "I can recycle, save water, and use less plastic.",
+                vi_answer: "Mình có thể tái chế, tiết kiệm nước và dùng ít nhựa hơn.",
+                q_ipa: "/wɒt kæn juː duː tuː lɪv griːn/",
+                a_ipa: "/aɪ kæn rɪˈsaɪkl, seɪv ˈwɔːtə, ænd juːz lɛs ˈplæstɪk/",
+                image_url: "https://images.unsplash.com/photo-1599059813005-11265ba4b4ce?q=80&w=400&auto=format&fit=crop"
+            },
+            {
+                question: "Do you use plastic bags?",
+                vi_question: "Bạn có dùng túi nhựa không?",
+                answer: "No, I use eco-friendly bags.",
+                vi_answer: "Không, mình dùng túi thân thiện với môi trường.",
+                q_ipa: "/duː juː juːz ˈplæstɪk bægz/",
+                a_ipa: "/nəʊ, aɪ juːz ˈiːkəʊ ˈfrɛndli bægz/",
+                image_url: "https://images.unsplash.com/photo-1593110890226-9a99a52a792c?q=80&w=400&auto=format&fit=crop"
+            },
+            {
+                question: "What is a single-use plastic?",
+                vi_question: "Nhựa dùng một lần là gì?",
+                answer: "It is something we use once and then throw away, like a plastic cup.",
+                vi_answer: "Là thứ chúng ta chỉ dùng một lần rồi vứt đi, như ly nhựa.",
+                q_ipa: "/wɒt ɪz ə ˈsɪŋgəl juːz ˈplæstɪk/",
+                a_ipa: "/ɪt ɪz ˈsʌmθɪŋ wiː juːz wʌns ænd ðɛn θrəʊ əˈweɪ, laɪk ə ˈplæstɪk kʌp/",
+                image_url: "https://images.unsplash.com/photo-1616279603137-14374581a8a8?q=80&w=400&auto=format&fit=crop"
+            },
+            {
+                question: "Why should we say no to single-use plastics?",
+                vi_question: "Tại sao chúng ta nên nói không với nhựa dùng một lần?",
+                answer: "Because they are bad for the Earth and take a long time to break down.",
+                vi_answer: "Vì chúng gây hại cho Trái Đất và mất nhiều thời gian để phân huỷ.",
+                q_ipa: "/waɪ ʃʊd wiː seɪ nəʊ tuː ˈsɪŋgəl juːz ˈplæstɪks/",
+                a_ipa: "/bɪˈkəz ðeɪ ɑː bæd fɔː ði ɜːθ ænd teɪk ə lɒŋ taɪm tuː breɪk daʊn/",
+                image_url: "https://images.unsplash.com/photo-1574366139879-91385b463b36?q=80&w=400&auto=format&fit=crop"
+            },
+            {
+                question: "How can we save water?",
+                vi_question: "Làm thế nào để tiết kiệm nước?",
+                answer: "We can turn off the tap when brushing our teeth.",
+                vi_answer: "Chúng ta có thể tắt vòi nước khi đánh răng.",
+                q_ipa: "/haʊ kæn wiː seɪv ˈwɔːtə/",
+                a_ipa: "/wiː kæn tɜːn ɒf ðə tæp wɛn ˈbrʌʃɪŋ ˈaʊə tiːθ/",
+                image_url: "https://images.unsplash.com/photo-1550399105-c4db5fb85c18?q=80&w=400&auto=format&fit=crop"
+            },
+            {
+                question: "Is public transport good for the environment?",
+                vi_question: "Phương tiện công cộng có tốt cho môi trường không?",
+                answer: "Yes, because it helps reduce air pollution.",
+                vi_answer: "Có, vì nó giúp giảm ô nhiễm không khí.",
+                q_ipa: "/ɪz ˈpʌblɪk ˈtrænspɔːt gʊd fɔː ði ɪnˈvaɪərənmənt/",
+                a_ipa: "/jɛs, bɪˈkəz ɪt hɛlps rɪˈdjuːs eə pəˈluːʃən/",
+                image_url: "https://images.unsplash.com/photo-1570125909232-eb263c186922?q=80&w=400&auto=format&fit=crop"
+            },
+            {
+                question: "Do you ride a bike to school?",
+                vi_question: "Bạn có đi học bằng xe đạp không?",
+                answer: "Yes, I ride my bike every day.",
+                vi_answer: "Có, mình đi xe đạp mỗi ngày.",
+                q_ipa: "/duː juː raɪd ə baɪk tuː skuːl/",
+                a_ipa: "/jɛs, aɪ raɪd maɪ baɪk ˈɛvri deɪ/",
+                image_url: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?q=80&w=400&auto=format&fit=crop"
+            },
+            {
+                question: "How do you feel when you help the Earth?",
+                vi_question: "Bạn cảm thấy thế nào khi giúp Trái Đất?",
+                answer: "I feel happy and proud.",
+                vi_answer: "Mình cảm thấy vui và tự hào.",
+                q_ipa: "/haʊ duː juː fiːl wɛn juː hɛlp ði ɜːθ/",
+                a_ipa: "/aɪ fiːl ˈhæpi ænd praʊd/",
+                image_url: "https://images.unsplash.com/photo-1476231682828-37e571bc172f?q=80&w=400&auto=format&fit=crop"
+            }
+        ];
+
+        const container = document.getElementById('qa-container');
+
+        // Function to create and append each Q&A card
+        qaData.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card bg-white rounded-lg shadow-md overflow-hidden';
+
+            card.innerHTML = `
+                <div class="question-header p-4 md:p-5 flex justify-between items-center cursor-pointer hover:bg-gray-50">
+                    <h2 class="text-lg font-semibold text-gray-800">${index + 1}. ${item.question}</h2>
+                    <svg class="icon-arrow w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="answer-content px-4 md:px-5 border-t border-gray-200">
+                    <div class="py-4 flex flex-col md:flex-row items-start md:items-center gap-4">
+                        <div class="flex-grow space-y-3">
+                            <div>
+                                <p class="font-semibold text-green-700">${item.vi_question}</p>
+                                <p class="text-gray-600">${item.question} <span class="ipa">${item.q_ipa}</span></p>
+                            </div>
+                            <div class="border-t pt-3">
+                                <p class="font-semibold text-green-700">${item.vi_answer}</p>
+                                <p class="text-gray-600">${item.answer} <span class="ipa">${item.a_ipa}</span></p>
+                            </div>
+                        </div>
+                        <img src="${item.image_url}" 
+                             alt="${item.vi_question}" 
+                             class="w-full md:w-32 h-auto rounded-lg shadow-sm object-cover aspect-square flex-shrink-0"
+                             onerror="this.style.display='none'">
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        // Add click event listener to all question headers
+        container.addEventListener('click', function(e) {
+            const header = e.target.closest('.question-header');
+            if (!header) return;
+
+            const card = header.parentElement;
+            const content = card.querySelector('.answer-content');
+            
+            // Toggle active class on the card and content
+            card.classList.toggle('active');
+            content.classList.toggle('active');
+        });
+
+    </script>
+</body>
+</html>
